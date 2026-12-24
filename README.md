@@ -11,6 +11,7 @@ A fast trainer for **parity-aware BPE** tokenizers, written in Rust. It reads te
 Hugging Face `tokenizer.json` that loads in `tokenizers` and `transformers`.
 
 Pleias used it to learn the merges of the [Baguettotron 2.0 tokenizer](https://huggingface.co/PleIAs/baguettotron-2.0-tokenizer).
+How and why: [the blog post](https://pleias.ai/blog/tokeniser).
 
 ## Why
 
