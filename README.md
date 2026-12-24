@@ -10,7 +10,7 @@
 A fast trainer for **parity-aware BPE** tokenizers, written in Rust. It reads text in several languages and writes a
 Hugging Face `tokenizer.json` that loads in `tokenizers` and `transformers`.
 
-Pleias used it to train the Baguettotron 2.0 tokenizer (blog post: TODO link).
+Pleias used it to learn the merges of the [Baguettotron 2.0 tokenizer](https://huggingface.co/PleIAs/baguettotron-2.0-tokenizer).
 
 ## Why
 
@@ -64,7 +64,10 @@ print(tok.decode(ids))
 ## Main options
 
 `pafast train --help` lists all options. The default text pipeline is the one of Pleias' Baguettotron tokenizer
-experiments (TODO: list the exact settings of the released Baguettotron 2.0 tokenizer).
+experiments. The released Baguettotron 2.0 tokenizer used `--vocab-size 131072 --global-merges 65536`, a training weight
+of 2 for English, and source-aware counts (`--source-field`, `--beta 0.75`). Its split pattern is longer than the
+default (it also handles LaTeX commands and decimal numbers): copy it from its `tokenizer.json` into `--split-regex`.
+Its 2,000 super-tokens come from a second step that is not in this trainer.
 
 | Option | Default | What it does |
 | --- | --- | --- |
@@ -122,8 +125,8 @@ there). As a Rust library, the crate exposes the trainer (`fast_parity_aware_bpe
 4. **Merge.** Each pair keeps a list of the words where it occurs, so a merge only visits those words. Large merges
    are split across threads. The pair counts of all languages and the dev token counts are updated from the changes.
 
-Words are stored in one flat array of symbol ids, and pair counts in 64 hash shards. This keeps memory low: on the
-Jean Zay run below, 22.6 GB against 126 GB for HF tokenizers.
+Words are stored in one flat array of symbol ids, and pair counts in 64 hash shards. This keeps memory low: in the
+first benchmark below, 22.6 GB against 126 GB for HF tokenizers.
 
 ## Correctness
 
@@ -158,9 +161,13 @@ uv run --group original python tests/compare_original.py          # against the 
 
 ## Speed
 
-**VM** (one CPU node, 40 threads; 5.3 GB of text, 133,317 merges, parity-aware rule). TODO: re-measure with this
-release; these numbers are from the first version of this trainer (commit b6d9a39 of the Baguettotron tokenizer
-repository).
+**One CPU node** (2 x Xeon Gold 6248, 40 threads), from word counts. These numbers are from the first version of this
+trainer (commit b6d9a39 of the Baguettotron tokenizer repository).
+
+![Time to learn 131,000 parity-aware merges on 5 GB of Wikipedia text in 38 languages (log scale)](assets/speed.png)
+
+On 5 GB of Wikipedia text in 38 languages, 131,000 merges: the original Python code needs 32.4 h (1 thread), HF
+tokenizers 46 min and this trainer 110 s. On the training text of Baguettotron 2.0 (5.3 GB, 133,317 merges):
 
 | Trainer | Time | Peak memory |
 | --- | --- | --- |
@@ -223,4 +230,8 @@ The algorithm is from Foroutan et al. (2026). Please also cite their paper:
 
 ## Licence
 
-Apache-2.0 (TODO: confirm). See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE).
+
+The original code of parity-aware BPE ([swiss-ai/parity-aware-bpe](https://github.com/swiss-ai/parity-aware-bpe)) has
+the MIT licence. This repository does not contain its code: the trainer is a new implementation, and
+`tests/compare_original.py` installs the original code only to compare the merges.
