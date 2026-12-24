@@ -1,0 +1,16 @@
+--train
+train0.txt
+train1.txt
+train2.txt
+--dev
+dev0.txt
+dev1.txt
+dev2.txt
+--merges
+400
+--variant
+window
+--window-size
+20
+--global-merges
+20

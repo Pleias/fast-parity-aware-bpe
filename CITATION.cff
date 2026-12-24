@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below, and also cite the parity-aware BPE paper."
+type: software
+title: "Fast parity-aware BPE"
+abstract: "A fast trainer for parity-aware BPE tokenizers, written in Rust. It reads text in several languages and writes a Hugging Face tokenizer.json."
+authors:
+  - family-names: Chizhov
+    given-names: Pavel
+  - family-names: Badanin
+    given-names: Ilia
+  - family-names: Delobelle
+    given-names: Pieter
+version: 0.1.0
+date-released: 2026-12-24
+license: Apache-2.0
+repository-code: "https://github.com/Pleias/fast-parity-aware-bpe"
+keywords:
+  - tokenizer
+  - BPE
+  - parity-aware BPE
+  - multilingual
+references:
+  - type: conference-paper
+    title: "Parity-Aware Byte-Pair Encoding: Improving Cross-lingual Fairness in Tokenization"
+    authors:
+      - family-names: Foroutan
+        given-names: Negar
+      - family-names: Meister
+        given-names: Clara
+      - family-names: Paul
+        given-names: Debjit
+      - family-names: Niklaus
+        given-names: Joel
+      - family-names: Ahmadi
+        given-names: Sina
+      - family-names: Bosselut
+        given-names: Antoine
+      - family-names: Sennrich
+        given-names: Rico
+    collection-title: "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)"
+    publisher:
+      name: Association for Computational Linguistics
+    year: 2026
+    start: 7514
+    end: 7538
+    doi: 10.18653/v1/2026.acl-long.342
+    url: "https://aclanthology.org/2026.acl-long.342/"

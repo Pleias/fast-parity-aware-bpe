@@ -1,0 +1,10 @@
+--train
+train0.txt
+train1.txt
+--dev
+dev0.txt
+dev1.txt
+--merges
+100000
+--min-frequency
+4

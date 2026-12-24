@@ -1,0 +1,57 @@
+[package]
+name = "fast-parity-aware-bpe"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Fast parity-aware BPE: train multilingual BPE tokenizers that give languages a more equal token cost, and write a Hugging Face tokenizer.json"
+license = "Apache-2.0"
+repository = "https://github.com/Pleias/fast-parity-aware-bpe"
+readme = "README.md"
+keywords = ["tokenizer", "bpe", "multilingual", "parity", "nlp"]
+categories = ["text-processing", "command-line-utilities"]
+exclude = ["assets/", "scripts/", ".github/", "tests/*.py"]
+
+[lib]
+name = "fast_parity_aware_bpe"
+
+[[bin]]
+name = "pafast"
+path = "src/main.rs"
+required-features = ["cli"]
+
+[features]
+default = ["cli"]
+# Text pipeline (normalizer, pre-tokenizer) and tokenizer.json output, with the Hugging Face `tokenizers` crate.
+hf = ["dep:tokenizers", "dep:serde_json", "dep:ahash"]
+# The `pafast` command-line tool.
+cli = ["hf", "dep:clap"]
+
+[dependencies]
+compact_str = "0.9"
+rayon = "1.10"
+clap = { version = "4.5", features = ["derive", "wrap_help"], optional = true }
+serde_json = { version = "1", optional = true }
+ahash = { version = "0.8", optional = true }
+# The same Rust core as the Python package tokenizers 0.23.x; Oniguruma regexes, as in the Python package.
+tokenizers = { version = "=0.23.2", default-features = false, features = ["onig"], optional = true }
+
+# These tests run the `pafast` binary.
+[[test]]
+name = "cli"
+required-features = ["cli"]
+
+[[test]]
+name = "golden"
+required-features = ["cli"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+
+[dev-dependencies]
+serde_json = "1"
+tokenizers = { version = "=0.23.2", default-features = false, features = ["onig"] }
+
+[profile.test]
+opt-level = 2

@@ -1,0 +1,19 @@
+# Python environment for the checks against Hugging Face and the original code, and for the benchmark.
+# The trainer itself is Rust and needs no Python. Run from the repository root, for example:
+#   uv run python tests/compare_hf.py
+#   uv run --group original python tests/compare_original.py
+#   uv run --group bench python scripts/bench_data.py
+[project]
+name = "fast-parity-aware-bpe-checks"
+version = "0.1.0"
+description = "Checks and benchmark of fast-parity-aware-bpe"
+requires-python = ">=3.10"
+dependencies = ["tokenizers==0.23.3", "transformers>=4.45"]
+
+[dependency-groups]
+# the original parity-aware BPE code (MIT), at a fixed commit
+original = ["parity-aware-bpe @ git+https://github.com/swiss-ai/parity-aware-bpe@c7395d469a653f3e48e80984e37593256ff8f365"]
+bench = ["huggingface_hub>=0.25", "pyarrow>=15"]
+
+[tool.uv]
+package = false

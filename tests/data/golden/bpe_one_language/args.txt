@@ -1,0 +1,6 @@
+--train
+train0.txt
+--dev
+dev0.txt
+--merges
+500
